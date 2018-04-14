@@ -15,11 +15,13 @@ _(2nd argument)_ : `TABLE`
 ```
 local exampleEP = {}
 
-exampleEP["testRequest"] = function(ply, value)
-    return (value && "Value is true" || "Value is not true") -- The value you return is what will be sent back to the client
+-- Initializing a key point
+exampleEP["testRequest"] = function(ply, value) -- The player and the value they sent is passed
+    return (value and "Value is true" or "Value is not true") -- The value you return is what will be sent back to the client
 end
 
-netPoint:CreateEndPoint("endPoint.Name.Here", exampleEP) -- The end point name must always be unique
+-- The end point name must always be unique
+netPoint:CreateEndPoint("endPoint.Name.Here", exampleEP)
 ```
 
 **Requesting from an End Point**
@@ -41,11 +43,11 @@ _(3rd argument)_ : `TABLE`
 ```
 local exampleReqEP = {requestData = {}, receiveData = {}}
 
--- Request from the end point (w/request key) and send the value with
+-- Request from the end points request key and the value to send with
 exampleReqEP.requestData["testRequest"] = false
 
--- Receive the results (if not received, it won't be called)
-exampleReqEP.receiveResults["testRequest"] = function(val)
+-- Receive the results from the end points request key (if not received, it won't be called)
+exampleReqEP.receiveResults["testRequest"] = function(val) -- Only argument that is passed is the returned value (if any)
     print(val) -- In this case, this should print "Value is not true"
 end
 
