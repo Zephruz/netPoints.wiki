@@ -17,7 +17,7 @@ local exampleEP = {}
 
 -- Initializing a key point
 exampleEP["testRequest"] = function(ply, value) -- The player and the value they sent is passed
-    return (value and "Value is true" or "Value is not true") -- The value you return is what will be sent back to the client
+    return (value && "Value is true" || "Value is not true") -- The value you return is what will be sent back to the client
 end
 
 -- The end point name must always be unique
