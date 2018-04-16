@@ -41,7 +41,7 @@ _(3rd argument)_ : `TABLE`
 
 **Example:**
 ```
-local exampleReqEP = {requestData = {}, receiveData = {}}
+local exampleReqEP = {requestData = {}, receiveResults = {}}
 
 -- Request from the end points request key and the value to send with
 exampleReqEP.requestData["testRequest"] = false
